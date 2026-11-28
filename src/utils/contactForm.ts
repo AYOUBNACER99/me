@@ -8,18 +8,6 @@ export type ContactErrors = Partial<Record<keyof ContactValues, string>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// These mirror the hidden fields on the existing form. FormSubmit only sees
-// the JSON body for AJAX submissions, so they must be sent explicitly.
-const FORM_SUBJECT = "New message from portfolio website";
-const DISABLE_CAPTCHA = "false";
-
-// GitHub Pages sends only the origin as Referer, which makes FormSubmit treat
-// the root domain as a different form. Send the full canonical URL explicitly.
-const getFormUrl = () =>
-    typeof window === "undefined"
-        ? ""
-        : `${window.location.origin}${import.meta.env.BASE_URL}`.replace(/\/$/, "") + "/";
-
 // Mirrors the validation from the original portfolio's js/ui/form.js.
 export function validateContactForm(values: ContactValues): ContactErrors {
     const errors: ContactErrors = {};
@@ -50,27 +38,20 @@ export async function sendContactMessage(
             "Content-Type": "application/json",
             "Accept": "application/json"
         },
+        // The original portfolio sends only the visitor's three fields.
+        // Hidden form inputs are not part of this AJAX payload.
         body: JSON.stringify({
             name: values.name.trim(),
             email: values.email.trim(),
-            message: values.message.trim(),
-            _subject: FORM_SUBJECT,
-            _captcha: DISABLE_CAPTCHA,
-            _url: getFormUrl()
+            message: values.message.trim()
         })
     });
 
-    const result = await response.json().catch(() => ({}));
+    const result = await response.json();
 
-    if (!response.ok) {
+    if (!response.ok || result.success === "false") {
         throw new Error(
             result.message || `FormSubmit error: ${response.status} ${response.statusText}`
-        );
-    }
-
-    if (result.success !== "true" && result.success !== true) {
-        throw new Error(
-            result.message || "FormSubmit did not confirm that the message was sent."
         );
     }
 }
