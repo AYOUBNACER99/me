@@ -2,7 +2,6 @@ import { useState, useCallback, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Chess, Square, PieceSymbol, Color } from "chess.js";
 import RedoxChessEngine from "../utils/redoxchessEngine";
-import { withBase } from "../utils/basePath";
 import "./Play.css";
 
 // Piece SVG components matching chess.com style with custom colors
@@ -377,7 +376,7 @@ const Play = () => {
           <div className="player-bar opponent-bar">
             <div className="player-info">
               <div className="player-avatar">
-                <img src={withBase("/images/portrait.jpg")} alt="AYOUB NACER" loading="lazy" decoding="async" />
+                <span>AN</span>
               </div>
               <div className="player-details">
                 <span className="player-name">AYOUB NACER</span>

@@ -1,16 +1,21 @@
 import * as THREE from "three";
 import gsap from "gsap";
 
+let intensityInterval: ReturnType<typeof setInterval> | undefined;
+let intensity = 0;
+
 export function setCharTimeline(
   character: THREE.Object3D<THREE.Object3DEventMap> | null,
   camera: THREE.PerspectiveCamera
 ) {
-  let intensity: number = 0;
-  setInterval(() => {
-    intensity = Math.random();
-  }, 200);
+  if (!intensityInterval) {
+    intensityInterval = setInterval(() => {
+      intensity = Math.random();
+    }, 200);
+  }
   const tl1 = gsap.timeline({
     scrollTrigger: {
+      id: "charLanding",
       trigger: ".landing-section",
       start: "top top",
       end: "bottom top",
@@ -20,6 +25,7 @@ export function setCharTimeline(
   });
   const tl2 = gsap.timeline({
     scrollTrigger: {
+      id: "charAbout",
       trigger: ".about-section",
       start: "center 55%",
       end: "bottom top",
@@ -29,6 +35,7 @@ export function setCharTimeline(
   });
   const tl3 = gsap.timeline({
     scrollTrigger: {
+      id: "charWhat",
       trigger: ".whatIDO",
       start: "top top",
       end: "bottom top",
@@ -122,6 +129,7 @@ export function setCharTimeline(
     if (character) {
       const tM2 = gsap.timeline({
         scrollTrigger: {
+          id: "charWhatMobile",
           trigger: ".what-box-in",
           start: "top 70%",
           end: "bottom top",
@@ -135,6 +143,7 @@ export function setCharTimeline(
 export function setAllTimeline() {
   const careerTimeline = gsap.timeline({
     scrollTrigger: {
+      id: "career",
       trigger: ".career-section",
       start: "top 50%",
       end: "bottom 30%",
