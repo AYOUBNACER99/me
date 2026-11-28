@@ -23,6 +23,7 @@ const Contact = () => {
     const [status, setStatus] = useState<SubmitStatus>("idle");
     const [toast, setToast] = useState<{ type: "success" | "error"; text: string } | null>(null);
     const timers = useRef<number[]>([]);
+    const sendingRef = useRef(false);
 
     const schedule = (callback: () => void, delay: number) => {
         const id = window.setTimeout(callback, delay);
@@ -100,7 +101,7 @@ const Contact = () => {
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (status === "sending") return;
+        if (sendingRef.current) return;
 
         const foundErrors = validateContactForm(values);
         if (Object.keys(foundErrors).length > 0) {
@@ -109,6 +110,7 @@ const Contact = () => {
             return;
         }
 
+        sendingRef.current = true;
         setStatus("sending");
         try {
             await sendContactMessage(config.contact.formEndpoint, values);
@@ -124,6 +126,8 @@ const Contact = () => {
             setStatus("error");
             setToast({ type: "error", text: message });
             schedule(() => setStatus("idle"), 2000);
+        } finally {
+            sendingRef.current = false;
         }
     };
 
