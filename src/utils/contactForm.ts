@@ -13,6 +13,13 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FORM_SUBJECT = "New message from portfolio website";
 const DISABLE_CAPTCHA = "false";
 
+// GitHub Pages sends only the origin as Referer, which makes FormSubmit treat
+// the root domain as a different form. Send the full canonical URL explicitly.
+const getFormUrl = () =>
+    typeof window === "undefined"
+        ? ""
+        : `${window.location.origin}${import.meta.env.BASE_URL}`.replace(/\/$/, "") + "/";
+
 // Mirrors the validation from the original portfolio's js/ui/form.js.
 export function validateContactForm(values: ContactValues): ContactErrors {
     const errors: ContactErrors = {};
@@ -48,7 +55,8 @@ export async function sendContactMessage(
             email: values.email.trim(),
             message: values.message.trim(),
             _subject: FORM_SUBJECT,
-            _captcha: DISABLE_CAPTCHA
+            _captcha: DISABLE_CAPTCHA,
+            _url: getFormUrl()
         })
     });
 
