@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { BASE_URL } from "./utils/basePath";
 import "./App.css";
 
 const CharacterModel = lazy(() => import("./components/Character"));
@@ -12,7 +13,7 @@ import { LoadingProvider } from "./context/LoadingProvider";
 
 const App = () => {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={BASE_URL.replace(/\/$/, "") || "/"}>
       <Routes>
         <Route
           path="/"

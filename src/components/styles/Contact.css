@@ -137,3 +137,126 @@ a.contact-social {
     width: calc(100% - 25px);
   }
 }
+
+/* Contact form — styled with the existing palette and typography.
+   Behaviour is migrated from the original portfolio's contact system. */
+.contact-form-box {
+  max-width: 560px;
+  gap: 8px;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.form-field label {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.6;
+}
+.form-control {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0;
+  padding: 9px 0;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+  resize: vertical;
+  user-select: text;
+  -webkit-user-select: text;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.form-control:focus {
+  border-color: var(--accentColor);
+  box-shadow: 0 1px 0 var(--accentColor);
+}
+.form-control.error {
+  border-color: #ff6b8a;
+}
+.form-error {
+  font-size: 12px;
+  color: #ff9db1;
+}
+.submit-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  margin-top: 4px;
+  background: transparent;
+  border: 1px solid var(--accentColor);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+.submit-btn:hover:not(:disabled) {
+  background: var(--accentColor);
+  color: var(--backgroundColor);
+  transform: translateY(-2px);
+}
+.submit-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.submit-btn.success {
+  border-color: #7be0ad;
+}
+.submit-btn.error {
+  border-color: #ff6b8a;
+}
+.submit-btn .spinning {
+  animation: formSpin 0.9s linear infinite;
+}
+@keyframes formSpin {
+  to { transform: rotate(360deg); }
+}
+.contact-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 1001;
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  pointer-events: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  animation: contactToastIn 0.35s ease forwards;
+  animation-fill-mode: forwards;
+}
+.contact-toast.success {
+  background: rgba(10, 60, 50, 0.9);
+  border: 1px solid rgba(123, 224, 173, 0.45);
+  color: #b8fff2;
+}
+.contact-toast.error {
+  background: rgba(70, 12, 24, 0.9);
+  border: 1px solid rgba(255, 84, 112, 0.45);
+  color: #ffd0d8;
+}
+@keyframes contactToastIn {
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+@media only screen and (max-width: 900px) {
+  .contact-form-box {
+    max-width: 100%;
+    margin-bottom: 10px;
+  }
+}
