@@ -8,6 +8,11 @@ export type ContactErrors = Partial<Record<keyof ContactValues, string>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// These mirror the hidden fields on the existing form. FormSubmit only sees
+// the JSON body for AJAX submissions, so they must be sent explicitly.
+const FORM_SUBJECT = "New message from portfolio website";
+const DISABLE_CAPTCHA = "false";
+
 // Mirrors the validation from the original portfolio's js/ui/form.js.
 export function validateContactForm(values: ContactValues): ContactErrors {
     const errors: ContactErrors = {};
@@ -41,15 +46,23 @@ export async function sendContactMessage(
         body: JSON.stringify({
             name: values.name.trim(),
             email: values.email.trim(),
-            message: values.message.trim()
+            message: values.message.trim(),
+            _subject: FORM_SUBJECT,
+            _captcha: DISABLE_CAPTCHA
         })
     });
 
     const result = await response.json().catch(() => ({}));
 
-    if (!response.ok || result.success === "false") {
+    if (!response.ok) {
         throw new Error(
             result.message || `FormSubmit error: ${response.status} ${response.statusText}`
+        );
+    }
+
+    if (result.success !== "true" && result.success !== true) {
+        throw new Error(
+            result.message || "FormSubmit did not confirm that the message was sent."
         );
     }
 }

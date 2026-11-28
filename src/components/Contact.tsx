@@ -116,9 +116,13 @@ const Contact = () => {
             setToast({ type: "success", text: "Message sent successfully!" });
             schedule(() => setValues(EMPTY_VALUES), 300);
             schedule(() => setStatus("idle"), 2000);
-        } catch {
+        } catch (error) {
+            const message =
+                error instanceof Error && error.message
+                    ? error.message
+                    : "Oops! Something went wrong.";
             setStatus("error");
-            setToast({ type: "error", text: "Oops! Something went wrong." });
+            setToast({ type: "error", text: message });
             schedule(() => setStatus("idle"), 2000);
         }
     };

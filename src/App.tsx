@@ -12,6 +12,13 @@ const Play = lazy(() => import("./pages/Play"));
 import { LoadingProvider } from "./context/LoadingProvider";
 
 const App = () => {
+  // Vercel injects its script paths at /_vercel/*. GitHub Pages has no such
+  // paths, so only load Vercel's analytics packages on a Vercel deployment.
+  const isVercelDeployment =
+    typeof window !== "undefined" &&
+    (Boolean(import.meta.env.VITE_VERCEL) ||
+      window.location.hostname.endsWith(".vercel.app"));
+
   return (
     <BrowserRouter basename={BASE_URL.replace(/\/$/, "") || "/"}>
       <Routes>
@@ -46,8 +53,8 @@ const App = () => {
           }
         />
       </Routes>
-      <Analytics />
-      <SpeedInsights />
+      {isVercelDeployment && <Analytics />}
+      {isVercelDeployment && <SpeedInsights />}
     </BrowserRouter>
   );
 };
